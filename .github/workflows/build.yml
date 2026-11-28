@@ -1,0 +1,26 @@
+name: Build Windows EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: Expand-Archive -Path DARKZONE_fixed.zip -DestinationPath .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: DARKZONE
+        run: npm install
+      - name: Build EXE
+        working-directory: DARKZONE
+        run: npm run desktop:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DARKZONE-Windows-EXE
+          path: DARKZONE/release/*.exe
