@@ -14,9 +14,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Fix dependencies
+        working-directory: DARKZONE
+        run: npm pkg delete devDependencies.esbuild devDependencies.typescript devDependencies.tsx
       - name: Install
         working-directory: DARKZONE
-        run: npm install
+        run: npm install --legacy-peer-deps
       - name: Build EXE
         working-directory: DARKZONE
         run: npm run desktop:win
